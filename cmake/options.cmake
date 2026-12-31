@@ -17,6 +17,11 @@ function(detectOsqueryVersion)
   set(OSQUERY_VERSION_AUTODETECTED "" CACHE STRING "osquery version autodetected through git. Do not manually set." FORCE)
   set(osquery_version 0.0.0)
 
+  # Only for the checks in the fork, which has no tags
+  if(NOT OSQUERY_VERSION)
+    set(OSQUERY_VERSION "5.25.0")
+  endif()
+
   if(NOT OSQUERY_VERSION)
     find_package(Git REQUIRED)
 
